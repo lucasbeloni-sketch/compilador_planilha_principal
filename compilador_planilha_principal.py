@@ -275,7 +275,7 @@ def list_csv_files_in_folder(drive_service, folder_id: str) -> List[Dict[str, st
     return files
 
 def download_csv_content(drive_service, file_id: str) -> str:
-    request = drive_service.files().get_media(fileId=file_id)
+    request = drive_service.files().get_media(fileId=file_id, supportsAllDrives=True)
     buffer = io.BytesIO()
     downloader = MediaIoBaseDownload(buffer, request)
     done = False
